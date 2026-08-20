@@ -71,21 +71,49 @@ fn draw_man(lives_left: u8) -> bool {
     true
 }
 
+/// Builds the revealed word, keeping spaces visible.
+fn reveal(secret: &str, guessed: &[char]) -> String {
+    secret
+        .chars()
+        .map(|c| {
+            if c == ' ' {
+                ' '
+            } else if guessed.contains(&c) {
+                c
+            } else {
+                '_'
+            }
+        })
+        .collect()
+}
+
+/// Prints hints for tricky words.
+fn print_hints(secret: &str) {
+    if secret.contains(' ') {
+        let spaces = secret.chars().filter(|c| *c == ' ').count();
+        println!(
+            "Hint: The answer has {} space{} in it.",
+            spaces,
+            if spaces == 1 { "" } else { "s" }
+        );
+    }
+}
+
 fn main() {
     let words: Vec<&str> = vec![
-        "torture",
-        "davidland",
-        "jonathanland",
-        "flag",
-        "ramp",
-        "baoan",
-        "rampion",
-        "rampage",
-        "bushes",
-        "bear",
-        "lamppost",
-        "rampact",
-        "injury",
+        // "torture",
+        // "davidland",
+        // "jonathanland",
+        // "flag",
+        // "ramp",
+        // "baoan",
+        // "rampion",
+        // "rampage",
+        // "bushes",
+        // "bear",
+        // "lamppost",
+        // "rampact",
+        // "injury",
         "venus johntrap",
     ];
     let secret_word = words[rand::thread_rng().gen_range(0..words.len())];
@@ -94,8 +122,9 @@ fn main() {
     let mut lives = LIVES;
     println!("---HANGMAN---");
     draw_man(LIVES);
+    print_hints(secret_word);
     println!("Current Word:");
-    println!("{}", "_".repeat(secret_word.len()));
+    println!("{}", reveal(secret_word, &Vec::new()));
     let mut guessed: Vec<char> = Vec::new();
     loop {
         println!("Enter a letter:");
@@ -107,10 +136,7 @@ fn main() {
         let guessed_char = guess.chars().next().unwrap();
         guessed.push(guessed_char);
 
-        let display: String = characters
-            .iter()
-            .map(|c| if guessed.contains(c) { *c } else { '_' })
-            .collect();
+        let display = reveal(secret_word, &guessed);
 
         if !characters.contains(&guessed_char) {
             lives -= 1;
