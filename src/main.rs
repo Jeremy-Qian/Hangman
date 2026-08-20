@@ -85,6 +85,8 @@ fn main() {
         "bear",
         "lamppost",
         "rampact",
+        "injury",
+        "venus johntrap",
     ];
     let secret_word = words[rand::thread_rng().gen_range(0..words.len())];
     let characters: Vec<char> = secret_word.chars().collect::<Vec<char>>();
