@@ -1,0 +1,31 @@
+name: Update CHANGELOG on Push
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  update-changelog:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Configure Git
+        run: |
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+
+      - name: Update CHANGELOG
+        run: |
+          # Add your CHANGELOG update logic here
+          # For example, using a script or tool to generate/update the CHANGELOG
+          echo "# CHANGELOG" > CHANGELOG.md
+          echo "" >> CHANGELOG.md
+          echo "## $(date +'%Y-%m-%d')" >> CHANGELOG.md
+          echo "- Updated on push" >> CHANGELOG.md
+          git add CHANGELOG.md
+          git commit -m "Update CHANGELOG.md"
+          git push
